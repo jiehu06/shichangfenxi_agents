@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>袜子（100417，巴西站） · 投入评估</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:28px 32px 60px; background:#f6f7f9; color:#111827;
+       font-family:-apple-system,"Segoe UI","Microsoft YaHei",system-ui,sans-serif; }
+h1 { font-size:22px; margin:0 0 4px; }
+h2 { font-size:15px; margin:0 0 12px; display:flex; justify-content:space-between; align-items:baseline; }
+h2 .sub { font-weight:400; color:#6b7280; font-size:12px; }
+.meta { color:#6b7280; font-size:12px; margin-bottom:18px; }
+.top { display:flex; gap:24px; align-items:center; background:#fff; border:1px solid #e5e7eb;
+       border-radius:14px; padding:18px 22px; margin-bottom:18px; }
+.gauge { width:110px; height:110px; flex:none; }
+.gauge-num { font-size:30px; font-weight:700; fill:#111827; }
+.gauge-sub { font-size:11px; fill:#6b7280; }
+.verdict { font-size:20px; font-weight:700; margin-bottom:6px; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.chip { font-size:12px; padding:4px 10px; border-radius:999px; background:#eef2ff; color:#3730a3; }
+.chip.gate { background:#fee2e2; color:#991b1b; }
+.chip.pass { background:#dcfce7; color:#166534; }
+section { background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:18px 20px; margin-bottom:16px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:14px; }
+.metric { border:1px solid #eef0f3; border-radius:10px; padding:12px 14px; background:#fcfcfd; }
+.metric.low { border-left:4px solid #d97706; }
+.metric.high { border-left:4px solid #dc2626; }
+.metric.ok { border-left:4px solid #16a34a; }
+.metric.na { border-left:4px solid #9ca3af; opacity:.75; }
+.head-row { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+.name { font-weight:600; font-size:14px; }
+.val { font-variant-numeric:tabular-nums; font-weight:600; }
+.badge { font-size:11px; padding:2px 8px; border-radius:999px; }
+.badge.ok { background:#dcfce7; color:#166534; }
+.badge.low { background:#fef3c7; color:#92400e; }
+.badge.high { background:#fee2e2; color:#991b1b; }
+.badge.na { background:#f3f4f6; color:#4b5563; }
+.bar { position:relative; height:10px; background:#eef0f3; border-radius:6px; margin:12px 0 4px; }
+.bar .range { position:absolute; top:0; bottom:0; background:#bbf7d0; border-radius:6px; }
+.bar .marker { position:absolute; top:-4px; width:4px; height:18px; background:#111827; border-radius:2px;
+               transform:translateX(-2px); }
+.bar .marker.low { background:#d97706; }
+.bar .marker.high { background:#dc2626; }
+.scale2 { position:relative; height:14px; font-size:10px; color:#9ca3af; }
+.scale2 span { position:absolute; transform:translateX(-50%); white-space:nowrap; }
+.legend { display:flex; gap:16px; font-size:11px; color:#6b7280; margin:0 0 14px 2px; }
+.legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; }
+.std { font-size:12px; color:#4b5563; margin-top:10px; line-height:1.55; }
+.std b { color:#111827; }
+.judge { font-size:12px; margin-top:6px; color:#374151; }
+.judge b { color:#111827; }
+.gates { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:10px; }
+.gate-row { display:flex; gap:10px; align-items:flex-start; font-size:13px; padding:8px 10px;
+            border:1px solid #fee2e2; background:#fff7f7; border-radius:8px; }
+.gate-row.pass { border-color:#dcfce7; background:#f7fdf9; }
+.dot { width:8px; height:8px; border-radius:50%; margin-top:5px; flex:none; background:#dc2626; }
+.dot.pass { background:#16a34a; }
+footer { color:#9ca3af; font-size:11px; margin-top:24px; }
+.toolbar { margin-bottom:14px; font-size:12px; color:#4b5563; }
+@media print { body { background:#fff; } section,.top { break-inside:avoid; } }
+</style></head>
+<body>
+  <h1>袜子（100417，巴西站）</h1>
+  <div class="meta">来源：tests\fixtures\history_100417.txt<br>指标 31 项，有数据 26 项 · 基准库 shopee_benchmark.db</div>
+
+  <div class="top">
+    
+    <svg viewBox="0 0 120 120" class="gauge" aria-label="得分 88">
+      <circle cx="60" cy="60" r="52" fill="none" stroke="#e5e7eb" stroke-width="12"/>
+      <circle cx="60" cy="60" r="52" fill="none" stroke="#16a34a" stroke-width="12"
+              stroke-linecap="round" stroke-dasharray="289.2 326.7"
+              transform="rotate(-90 60 60)"/>
+      <text x="60" y="56" text-anchor="middle" class="gauge-num">88</text>
+      <text x="60" y="74" text-anchor="middle" class="gauge-sub">/ 100</text>
+    </svg>
+    
+    <div>
+      <div class="verdict">优先进入</div>
+      <div class="chips"><span class="chip">指标健康度 98</span><span class="chip">趋势健康度 60(中性)</span><span class="chip">结构扣分 -0</span></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>一票否决<span class="sub">任一触发即不建议进入</span></h2>
+    <div class="gates">
+      <div class="gate-row pass">
+        <span class="dot pass"></span>
+        <div><b>G1</b> 通过 — 类目月销售额 < R$100,000（池子养不活投入）</div>
+      </div>
+      <div class="gate-row pass">
+        <span class="dot pass"></span>
+        <div><b>G2</b> 通过 — 头部销量占比 > 95%（头部垄断，新链接没自然流量）</div>
+      </div>
+      <div class="gate-row pass">
+        <span class="dot pass"></span>
+        <div><b>G3</b> 通过 — 新品销量占比 < 1%（新品拿不到量）</div>
+      </div>
+      <div class="gate-row pass">
+        <span class="dot pass"></span>
+        <div><b>G4</b> 通过 — 头部平均评分数 > 800 且 新品平均评分数 > 150（评论门槛已形成）</div>
+      </div>
+      <div class="gate-row pass">
+        <span class="dot pass"></span>
+        <div><b>G5</b> 通过 — 平均价格 < R$10 或 > R$150（价格带不成立）</div>
+      </div>
+      <div class="gate-row pass">
+        <span class="dot pass"></span>
+        <div><b>G6</b> 通过 — 平均星级 < 4.2（品类性质量问题）</div>
+      </div></div>
+  </section>
+
+  <div class="toolbar">
+    <label><input type="checkbox" onchange="toggleBad(this)"> 只看未达标/缺数据</label>
+  </div>
+
+  <div class="legend">
+    <span><i style="background:#bbf7d0"></i>建议区间</span>
+    <span><i style="background:#111827"></i>当前值</span>
+    <span><i style="background:#d97706"></i>偏低</span>
+    <span><i style="background:#dc2626"></i>偏高</span>
+    <span><i style="background:#9ca3af"></i>无数据/无基准</span>
+  </div>
+
+  
+    <section>
+      <h2>需求指标<span class="sub">11 项 · 健康 7</span></h2>
+      <div class="cards">
+      <article class="metric ok">
+        <div class="head-row"><span class="name">月销量</span>
+          <span class="val">272,400</span></div>
+        <div class="bar"><div class="range" style="left:0.4%;width:73.8%"></div><div class="marker " style="left:10.1%"></div></div><div class="scale2"><span style="left:0.4%">1万</span><span style="left:74.2%">200万</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 10,000 ~ 2,000,000；警戒：<1,000 类目池子太小；参考预判 150,000 ~ 600,000</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric na">
+        <div class="head-row"><span class="name">月销量增长率</span>
+          <span class="val">-</span></div>
+        <div class="bar"><div class="range" style="left:20.6%;width:58.8%"></div></div><div class="scale2"><span style="left:20.6%">-30</span><span style="left:79.4%">100</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 -30.00% ~ 100.00%；警戒：>150% 先查是否为促销脉冲；参考预判 -10.00% ~ 40.00%</div>
+        <div class="judge"><b>判定</b> 无数据 · -</div>
+      </article>
+      <article class="metric ok">
+        <div class="head-row"><span class="name">月均销量</span>
+          <span class="val">138.70</span></div>
+        <div class="bar"><div class="range" style="left:1.1%;width:73.2%"></div><div class="marker " style="left:5.2%"></div></div><div class="scale2"><span style="left:1.1%">30</span><span style="left:74.4%">2k</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 30 ~ 2,000；警戒：与月销量比值 0.8-1.3 才算稳；参考预判 80 ~ 300</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric ok">
+        <div class="head-row"><span class="name">月销售额</span>
+          <span class="val">R$ 590,390.11</span></div>
+        <div class="bar"><div class="range" style="left:0.9%;width:73.4%"></div><div class="marker " style="left:5.5%"></div></div><div class="scale2"><span style="left:0.9%">10万</span><span style="left:74.3%">800万</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 R$ 100,000.00 ~ R$ 8,000,000.00；警戒：<30,000 不做；参考预判 R$ 300,000.00 ~ R$ 1,500,000.00</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric na">
+        <div class="head-row"><span class="name">月销售额增长率</span>
+          <span class="val">-</span></div>
+        <div class="bar"><div class="range" style="left:20.6%;width:58.8%"></div></div><div class="scale2"><span style="left:20.6%">-30</span><span style="left:79.4%">100</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 -30.00% ~ 100.00%；警戒：同上, 需与月均比对；参考预判 -10.00% ~ 40.00%</div>
+        <div class="judge"><b>判定</b> 无数据 · -</div>
+      </article>
+      <article class="metric low">
+        <div class="head-row"><span class="name">月均销售额</span>
+          <span class="val">R$ 300.61</span></div>
+        <div class="bar"><div class="range" style="left:1.2%;width:73.2%"></div><div class="marker low" style="left:0.7%"></div></div><div class="scale2"><span style="left:1.2%">500</span><span style="left:74.4%">3万</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 R$ 500.00 ~ R$ 30,000.00；警戒：低于月销售额太多=下滑；参考预判 R$ 150.00 ~ R$ 800.00</div>
+        <div class="judge"><b>判定</b> 偏低 · 低于下限 40%</div>
+      </article>
+      <article class="metric ok">
+        <div class="head-row"><span class="name">平均价格</span>
+          <span class="val">R$ 31.21</span></div>
+        <div class="bar"><div class="range" style="left:5.0%;width:70.4%"></div><div class="marker " style="left:15.7%"></div></div><div class="scale2"><span style="left:5.0%">10</span><span style="left:75.4%">150</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 R$ 10.00 ~ R$ 150.00；警戒：<25 覆盖不了佣金+跨境运费；参考预判 R$ 20.00 ~ R$ 60.00</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric ok">
+        <div class="head-row"><span class="name">平均星级</span>
+          <span class="val">4.5</span></div>
+        <div class="bar"><div class="range" style="left:20.6%;width:58.8%"></div><div class="marker " style="left:45.8%"></div></div><div class="scale2"><span style="left:20.6%">4.2</span><span style="left:79.4%">4.9</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 4.2 ~ 4.9；警戒：<4.2 系统性质量/描述问题；参考预判 4.3 ~ 4.7</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric ok">
+        <div class="head-row"><span class="name">平均评分数</span>
+          <span class="val">22</span></div>
+        <div class="bar"><div class="range" style="left:0.7%;width:73.5%"></div><div class="marker " style="left:3.3%"></div></div><div class="scale2"><span style="left:0.7%">5</span><span style="left:74.3%">500</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 5 ~ 500；警戒：<30 需求未被验证；参考预判 5 ~ 100</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric ok">
+        <div class="head-row"><span class="name">平均点赞数</span>
+          <span class="val">2,371</span></div>
+        <div class="bar"><div class="range" style="left:0.7%;width:73.5%"></div><div class="marker " style="left:17.6%"></div></div><div class="scale2"><span style="left:0.7%">100</span><span style="left:74.3%">1万</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 100 ~ 10,000；警戒：弱指标, 只做交叉验证；参考预判 500 ~ 5,000</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric na">
+        <div class="head-row"><span class="name">产品增长率</span>
+          <span class="val">-</span></div>
+        <div class="bar"><div class="range" style="left:20.6%;width:58.8%"></div></div><div class="scale2"><span style="left:20.6%">-40</span><span style="left:79.4%">80</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 -40.00% ~ 80.00%；警戒：>80% 供给涌入, 价格战前兆；参考预判 0.00% ~ 30.00%</div>
+        <div class="judge"><b>判定</b> 无数据 · -</div>
+      </article></div>
+    </section>
+    <section>
+      <h2>竞争指标<span class="sub">6 项 · 健康 4</span></h2>
+      <div class="cards">
+      <article class="metric ok">
+        <div class="head-row"><span class="name">卖家数</span>
+          <span class="val">452</span></div>
+        <div class="bar"><div class="range" style="left:2.2%;width:72.4%"></div><div class="marker " style="left:33.7%"></div></div><div class="scale2"><span style="left:2.2%">30</span><span style="left:74.7%">1k</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 30 ~ 1,000；警戒：<20 没人验证; >500 红海；参考预判 200 ~ 800</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric ok">
+        <div class="head-row"><span class="name">卖家集中度</span>
+          <span class="val">37.43%</span></div>
+        <div class="bar"><div class="range" style="left:0.0%;width:74.1%"></div><div class="marker " style="left:30.8%"></div></div><div class="scale2"><span style="left:0.0%">0</span><span style="left:74.1%">90</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 0.00% ~ 90.00%；警戒：>60% 头部锁死；参考预判 20.00% ~ 60.00%</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric na">
+        <div class="head-row"><span class="name">卖家来源</span>
+          <span class="val">-</span></div>
+        <div class="scale2" style="margin-top:10px;text-align:left">该指标无固定区间，仅展示数值</div>
+        <div class="std"><b>判断标准</b> 判定规则：不限(本地+跨境混合)；警戒：下拉项: 不限</div>
+        <div class="judge"><b>判定</b> 无数据 · -</div>
+      </article>
+      <article class="metric ok">
+        <div class="head-row"><span class="name">品牌数</span>
+          <span class="val">344</span></div>
+        <div class="bar"><div class="range" style="left:0.4%;width:73.8%"></div><div class="marker " style="left:42.5%"></div></div><div class="scale2"><span style="left:0.4%">3</span><span style="left:74.2%">600</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 3 ~ 600；警戒：<10 白牌混战, 无品牌壁垒；参考预判 100 ~ 600</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric ok">
+        <div class="head-row"><span class="name">品牌集中度</span>
+          <span class="val">3.70%</span></div>
+        <div class="bar"><div class="range" style="left:0.0%;width:74.1%"></div><div class="marker " style="left:6.9%"></div></div><div class="scale2"><span style="left:0.0%">0</span><span style="left:74.1%">40</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 0.00% ~ 40.00%；警戒：>60% 有强势品牌；参考预判 0.00% ~ 20.00%</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric na">
+        <div class="head-row"><span class="name">跨境卖家占比</span>
+          <span class="val">-</span></div>
+        <div class="bar"><div class="range" style="left:1.2%;width:73.2%"></div></div><div class="scale2"><span style="left:1.2%">1</span><span style="left:74.4%">60</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 1.00% ~ 60.00%；警戒：<20% 本地供给弱; >85% 纯价格战；参考预判 2.00% ~ 30.00%</div>
+        <div class="judge"><b>判定</b> 无数据 · -</div>
+      </article></div>
+    </section>
+    <section>
+      <h2>波动指标<span class="sub">14 项 · 健康 13</span></h2>
+      <div class="cards">
+      <article class="metric ok">
+        <div class="head-row"><span class="name">头部销量占比</span>
+          <span class="val">43.42%</span></div>
+        <div class="bar"><div class="range" style="left:20.6%;width:58.8%"></div><div class="marker " style="left:24.2%"></div></div><div class="scale2"><span style="left:20.6%">40</span><span style="left:79.4%">95</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 40.00% ~ 95.00%；警戒：>60% 放弃; <15% 无头部；参考预判 30.00% ~ 60.00%</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric ok">
+        <div class="head-row"><span class="name">头部月均销量</span>
+          <span class="val">3,940</span></div>
+        <div class="bar"><div class="range" style="left:1.5%;width:73.0%"></div><div class="marker " style="left:58.7%"></div></div><div class="scale2"><span style="left:1.5%">100</span><span style="left:74.5%">5k</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 100 ~ 5,000；警戒：>2,000 单链接动销门槛太高；参考预判 1,000 ~ 8,000</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric ok">
+        <div class="head-row"><span class="name">头部月均销售额</span>
+          <span class="val">R$ 6,756.89</span></div>
+        <div class="bar"><div class="range" style="left:3.0%;width:71.9%"></div><div class="marker " style="left:10.1%"></div></div><div class="scale2"><span style="left:3.0%">2k</span><span style="left:74.9%">5万</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 R$ 2,000.00 ~ R$ 50,000.00；参考预判 R$ 3,000.00 ~ R$ 20,000.00</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric ok">
+        <div class="head-row"><span class="name">头部平均价格</span>
+          <span class="val">R$ 32.69</span></div>
+        <div class="bar"><div class="range" style="left:5.0%;width:70.4%"></div><div class="marker " style="left:16.4%"></div></div><div class="scale2"><span style="left:5.0%">10</span><span style="left:75.4%">150</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 R$ 10.00 ~ R$ 150.00；警戒：与类目均价差 >30% 价格带分裂；参考预判 R$ 20.00 ~ R$ 60.00</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric ok">
+        <div class="head-row"><span class="name">头部平均星级</span>
+          <span class="val">4.8</span></div>
+        <div class="bar"><div class="range" style="left:20.6%;width:58.8%"></div><div class="marker " style="left:71.0%"></div></div><div class="scale2"><span style="left:20.6%">4.2</span><span style="left:79.4%">4.9</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 4.2 ~ 4.9；警戒：<4.3 头部也不稳；参考预判 4.4 ~ 4.9</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric ok">
+        <div class="head-row"><span class="name">头部平均评分数</span>
+          <span class="val">449</span></div>
+        <div class="bar"><div class="range" style="left:0.7%;width:73.5%"></div><div class="marker " style="left:16.7%"></div></div><div class="scale2"><span style="left:0.7%">20</span><span style="left:74.3%">2k</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 20 ~ 2,000；警戒：>800 冷启动追不上；参考预判 100 ~ 1,000</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric ok">
+        <div class="head-row"><span class="name">新品数量</span>
+          <span class="val">16</span></div>
+        <div class="bar"><div class="range" style="left:0.7%;width:73.5%"></div><div class="marker " style="left:11.9%"></div></div><div class="scale2"><span style="left:0.7%">1</span><span style="left:74.3%">100</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 1 ~ 100；警戒：<3 品类没人做(可能没需求)；参考预判 5 ~ 50</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric ok">
+        <div class="head-row"><span class="name">新品数量占比</span>
+          <span class="val">0.81%</span></div>
+        <div class="bar"><div class="range" style="left:1.2%;width:73.2%"></div><div class="marker " style="left:2.0%"></div></div><div class="scale2"><span style="left:1.2%">0.5</span><span style="left:74.4%">30</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 0.50% ~ 30.00%；警戒：>40% 大量铺货涌入；参考预判 1.00% ~ 20.00%</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric ok">
+        <div class="head-row"><span class="name">新品销量占比</span>
+          <span class="val">4.42%</span></div>
+        <div class="bar"><div class="range" style="left:0.1%;width:74.0%"></div><div class="marker " style="left:32.7%"></div></div><div class="scale2"><span style="left:0.1%">0.01</span><span style="left:74.1%">10</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 0.01% ~ 10.00%；警戒：<3% 新品拿不到量；参考预判 2.00% ~ 10.00%</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric ok">
+        <div class="head-row"><span class="name">新品月均销量</span>
+          <span class="val">725</span></div>
+        <div class="bar"><div class="range" style="left:0.0%;width:74.1%"></div><div class="marker " style="left:26.9%"></div></div><div class="scale2"><span style="left:0.0%">0</span><span style="left:74.1%">2k</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 0 ~ 2,000；参考预判 100 ~ 2,000</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric ok">
+        <div class="head-row"><span class="name">新品月均销售额</span>
+          <span class="val">R$ 2,006.64</span></div>
+        <div class="bar"><div class="range" style="left:0.0%;width:74.1%"></div><div class="marker " style="left:14.9%"></div></div><div class="scale2"><span style="left:0.0%">0</span><span style="left:74.1%">1万</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 R$ 0.00 ~ R$ 10,000.00；参考预判 R$ 500.00 ~ R$ 5,000.00</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric na">
+        <div class="head-row"><span class="name">新品平均价格</span>
+          <span class="val">R$ 31.18</span></div>
+        <div class="scale2" style="margin-top:10px;text-align:left">该指标无固定区间，仅展示数值</div>
+        <div class="std"><b>判断标准</b> 判定规则：新品定价在类目均价 -15% ~ +5% 内；警戒：相对类目均价 -15% ~ +5%；参考预判 R$ 20.00 ~ R$ 60.00</div>
+        <div class="judge"><b>判定</b> 无基准 · -</div>
+      </article>
+      <article class="metric ok">
+        <div class="head-row"><span class="name">新品平均评分数</span>
+          <span class="val">11</span></div>
+        <div class="bar"><div class="range" style="left:0.0%;width:74.1%"></div><div class="marker " style="left:8.1%"></div></div><div class="scale2"><span style="left:0.0%">0</span><span style="left:74.1%">100</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 0 ~ 100；警戒：>150 评论门槛已形成；参考预判 0 ~ 50</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article>
+      <article class="metric ok">
+        <div class="head-row"><span class="name">新品平均星级</span>
+          <span class="val">4.8</span></div>
+        <div class="bar"><div class="range" style="left:20.6%;width:58.8%"></div><div class="marker " style="left:71.6%"></div></div><div class="scale2"><span style="left:20.6%">3.5</span><span style="left:79.4%">5</span></div>
+        <div class="std"><b>判断标准</b> 建议区间 3.5 ~ 5.0；警戒：<4.3 新品品控不稳；参考预判 3.5 ~ 4.9</div>
+        <div class="judge"><b>判定</b> 健康 · 区间内</div>
+      </article></div>
+    </section>
+
+  <footer>
+    分数 = 0.75 × 指标健康度 + 0.25 × 趋势健康度 − 结构扣分；硬门槛触发时封顶 45。<br>
+    绿色区间为建议区间，黑色竖线为当前值，橙色/红色表示低于/高于区间。<br>
+    生成时间 2026-12-11 16:50:40
+  </footer>
+  <script>
+function toggleBad(checkbox) {
+  document.querySelectorAll('.metric').forEach(function (el) {
+    var bad = el.classList.contains('low') || el.classList.contains('high') || el.classList.contains('na');
+    el.style.display = (checkbox.checked && !bad) ? 'none' : '';
+  });
+}
+</script>
+</body></html>

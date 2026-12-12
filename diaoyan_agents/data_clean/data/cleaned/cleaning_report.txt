@@ -1,0 +1,105 @@
+==============================================================
+                电商样本数据清洗报告
+==============================================================
+生成时间 : 2026-12-11 15:44:00
+输入目录 : D:\diaoyan_agents\data_clean\data\raw
+输出目录 : D:\diaoyan_agents\data_clean\data\cleaned
+
+【users】
+  行数: 228 -> 220  |  关键字段缺失剔除 0 行 |  重复行剔除 8 行
+  字段清洗明细:
+    - gender                   非标准性别规范                  190 个
+    - age                      异常年龄修正/填充                11 个
+    - city                     缺失城市填充                   24 个
+    - phone                    格式清洗/无效标记                45 个
+    - register_time            非法日期按中位数填充               11 个
+    - register_time            未来日期截断到当天                13 个
+    - member_level             非法等级修正/填充                63 个
+
+【products】
+  行数: 186 -> 180  |  关键字段缺失剔除 0 行 |  重复行剔除 6 行
+  字段清洗明细:
+    - price                    非法价格修正/填充                27 个
+    - category                 类目标准化                    35 个
+    - category                 类目由商品名称推断                63 个
+    - brand                    品牌清洗                     24 个
+    - stock                    非法库存修正                   93 个
+    - status                   状态标准化                    138 个
+    - product_name             名称清洗                     110 个
+
+【orders】
+  行数: 330 -> 296  |  关键字段缺失剔除 4 行 |  重复行剔除 30 行
+  字段清洗明细:
+    - order_time               非法时间置空                   3 个
+    - order_time               未来时间截断到当天                12 个
+    - pay_time                 非法时间置空                   2 个
+    - pay_time                 未来时间截断到当天                9 个
+    - ship_time                非法时间置空                   5 个
+    - ship_time                未来时间截断到当天                7 个
+    - receive_time             非法时间置空                   1 个
+    - receive_time             未来时间截断到当天                4 个
+    - pay_time < order_time    逻辑冲突置空                   14 个
+    - ship_time < pay_time     逻辑冲突置空                   10 个
+    - receive_time < ship_time 逻辑冲突置空                   3 个
+    - ship_time                缺少支付时间, 发货时间置空           16 个
+    - receive_time             缺少发货时间, 签收时间置空           22 个
+    - 金额                       非法金额修正                   25 个
+    - pay_price > origin_price 实付高于原价(保留原值, price_conflict 标记) 107 个
+    - quantity                 非法数量修正                   42 个
+    - status                   状态值标准化                   86 个
+    - status                   未知状态按时间推断                35 个
+    - status                   状态与时间冲突按时间修正             36 个
+
+【behaviors】
+  行数: 430 -> 384  |  关键字段缺失剔除 16 行 |  重复行剔除 30 行
+  字段清洗明细:
+    - action                   行为类型标准化                  41 个
+    - behavior_time            未来时间截断到当天                13 个
+
+【reviews】
+  行数: 180 -> 180  |  关键字段缺失剔除 0 行 |  重复行剔除 0 行
+  字段清洗明细:
+    - rating                   非法评分修正/填充                13 个
+    - review_text              文本清洗(HTML/表情/乱码/空白)      78 个
+    - rating vs text           低分好评冲突标记                 41 个
+    - rating<=2                低分样本数(冲突检出基数)            79 个
+    - review_time              非法时间填充                   8 个
+    - review_time              未来时间截断到当天                4 个
+
+【payments】
+  行数: 240 -> 240  |  关键字段缺失剔除 0 行 |  重复行剔除 0 行
+  字段清洗明细:
+    - pay_method               支付方式标准化                  35 个
+    - 金额                       非法金额修正                   19 个
+    - refund > pay             退款钳制为支付额(refund_anomaly 标记) 23 个
+    - pay_time                 非法时间填充                   10 个
+    - pay_time                 未来时间截断到当天                8 个
+
+【logistics】
+  行数: 200 -> 200  |  关键字段缺失剔除 0 行 |  重复行剔除 0 行
+  字段清洗明细:
+    - express_company          快递公司标准化                  104 个
+    - tracking_no              运单号清洗                    40 个
+    - ship_time                非法时间填充                   5 个
+    - ship_time                未来时间截断到当天                7 个
+    - sign < ship              逻辑冲突置空                   57 个
+    - sign_time                缺失/冲突用发货时间填充             62 个
+    - sign_time                未来时间截断到当天                7 个
+    - address                  地址清洗                     94 个
+
+【merchants】
+  行数: 100 -> 100  |  关键字段缺失剔除 0 行 |  重复行剔除 0 行
+  字段清洗明细:
+    - merchant_name            名称清洗                     45 个
+    - main_category            类目标准化                    19 个
+    - main_category            类目由店铺名称推断                4 个
+    - main_category            类目无法还原标记未知               26 个
+    - store_rating             10分制换算为5分制               21 个
+    - store_rating             非法评分填充                   11 个
+    - open_time                非法日期按中位数填充               7 个
+    - open_time                未来日期截断到当天                13 个
+    - fans_count               单位换算(万)/非法修正             7 个
+    - return_rate              百分数换算为小数                 14 个
+    - return_rate              非法值填充                    16 个
+
+总计: 1894 行 -> 1800 行

@@ -1,0 +1,10 @@
+# 运行环境：Python 3.12
+# data_clean / shopee_benchmark 里的指标计算只用标准库；下面这些是按模块需要的依赖。
+
+# 数据清洗管线（data_clean）
+pandas>=2.0
+numpy>=1.24
+
+# 网站抓取与截图（.agents/skills/*）
+# 安装后无需下载浏览器：脚本默认复用本机 Edge（channel=msedge）
+playwright>=1.40

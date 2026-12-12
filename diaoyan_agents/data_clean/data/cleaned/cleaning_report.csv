@@ -1,0 +1,90 @@
+﻿table,column,action,count
+users,-,rows_in,228
+users,-,duplicates_removed,8
+users,-,rows_dropped,0
+users,gender,非标准性别规范,190
+users,age,异常年龄修正/填充,11
+users,city,缺失城市填充,24
+users,phone,格式清洗/无效标记,45
+users,register_time,非法日期按中位数填充,11
+users,register_time,未来日期截断到当天,13
+users,member_level,非法等级修正/填充,63
+products,-,rows_in,186
+products,-,duplicates_removed,6
+products,-,rows_dropped,0
+products,price,非法价格修正/填充,27
+products,category,类目标准化,35
+products,category,类目由商品名称推断,63
+products,brand,品牌清洗,24
+products,stock,非法库存修正,93
+products,status,状态标准化,138
+products,product_name,名称清洗,110
+orders,-,rows_in,330
+orders,-,duplicates_removed,30
+orders,-,rows_dropped,4
+orders,order_time,非法时间置空,3
+orders,order_time,未来时间截断到当天,12
+orders,pay_time,非法时间置空,2
+orders,pay_time,未来时间截断到当天,9
+orders,ship_time,非法时间置空,5
+orders,ship_time,未来时间截断到当天,7
+orders,receive_time,非法时间置空,1
+orders,receive_time,未来时间截断到当天,4
+orders,pay_time < order_time,逻辑冲突置空,14
+orders,ship_time < pay_time,逻辑冲突置空,10
+orders,receive_time < ship_time,逻辑冲突置空,3
+orders,ship_time,"缺少支付时间, 发货时间置空",16
+orders,receive_time,"缺少发货时间, 签收时间置空",22
+orders,金额,非法金额修正,25
+orders,pay_price > origin_price,"实付高于原价(保留原值, price_conflict 标记)",107
+orders,quantity,非法数量修正,42
+orders,status,状态值标准化,86
+orders,status,未知状态按时间推断,35
+orders,status,状态与时间冲突按时间修正,36
+behaviors,-,rows_in,430
+behaviors,-,duplicates_removed,30
+behaviors,-,rows_dropped,16
+behaviors,action,行为类型标准化,41
+behaviors,behavior_time,未来时间截断到当天,13
+reviews,-,rows_in,180
+reviews,-,duplicates_removed,0
+reviews,-,rows_dropped,0
+reviews,rating,非法评分修正/填充,13
+reviews,review_text,文本清洗(HTML/表情/乱码/空白),78
+reviews,rating vs text,低分好评冲突标记,41
+reviews,rating<=2,低分样本数(冲突检出基数),79
+reviews,review_time,非法时间填充,8
+reviews,review_time,未来时间截断到当天,4
+payments,-,rows_in,240
+payments,-,duplicates_removed,0
+payments,-,rows_dropped,0
+payments,pay_method,支付方式标准化,35
+payments,金额,非法金额修正,19
+payments,refund > pay,退款钳制为支付额(refund_anomaly 标记),23
+payments,pay_time,非法时间填充,10
+payments,pay_time,未来时间截断到当天,8
+logistics,-,rows_in,200
+logistics,-,duplicates_removed,0
+logistics,-,rows_dropped,0
+logistics,express_company,快递公司标准化,104
+logistics,tracking_no,运单号清洗,40
+logistics,ship_time,非法时间填充,5
+logistics,ship_time,未来时间截断到当天,7
+logistics,sign < ship,逻辑冲突置空,57
+logistics,sign_time,缺失/冲突用发货时间填充,62
+logistics,sign_time,未来时间截断到当天,7
+logistics,address,地址清洗,94
+merchants,-,rows_in,100
+merchants,-,duplicates_removed,0
+merchants,-,rows_dropped,0
+merchants,merchant_name,名称清洗,45
+merchants,main_category,类目标准化,19
+merchants,main_category,类目由店铺名称推断,4
+merchants,main_category,类目无法还原标记未知,26
+merchants,store_rating,10分制换算为5分制,21
+merchants,store_rating,非法评分填充,11
+merchants,open_time,非法日期按中位数填充,7
+merchants,open_time,未来日期截断到当天,13
+merchants,fans_count,单位换算(万)/非法修正,7
+merchants,return_rate,百分数换算为小数,14
+merchants,return_rate,非法值填充,16
